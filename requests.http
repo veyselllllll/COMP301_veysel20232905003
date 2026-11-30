@@ -1,0 +1,65 @@
+### Customer — 201
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{"fullName":"Demo Customer","email":"demo@example.com","phone":"5551234"}
+
+### Vehicle — 201
+POST http://localhost:8080/api/customers/1/vehicles
+Content-Type: application/json
+
+{"plateNumber":"34 ABC 123","brand":"Toyota","model":"Corolla","productionYear":2020}
+
+### Vehicles — 200
+GET http://localhost:8080/api/customers/1/vehicles
+
+### Appointment — 201
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+
+{"customerId":1,"vehicleId":1,"appointmentDate":"2026-12-15","items":[{"description":"Oil filter","partId":101,"quantity":2}]}
+
+### Unavailable — 409
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+
+{"customerId":1,"vehicleId":1,"appointmentDate":"2026-12-15","items":[{"description":"Oil filter","partId":101,"quantity":99999}]}
+
+### Unknown part — 404
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+
+{"customerId":1,"vehicleId":1,"appointmentDate":"2026-12-15","items":[{"description":"Unknown","partId":99999,"quantity":1}]}
+
+### Details
+GET http://localhost:8080/api/appointments/1
+
+### Customer appointments
+GET http://localhost:8080/api/customers/1/appointments
+
+### Vehicle appointments
+GET http://localhost:8080/api/vehicles/1/appointments
+
+### Total
+GET http://localhost:8080/api/customers/1/appointments/total
+
+### Status and date
+GET http://localhost:8080/api/appointments?status=PENDING&after=2026-01-01
+
+### Second customer — 201
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{"fullName":"Second Customer","email":"second@example.com","phone":"5555678"}
+
+### Vehicle belongs to another customer — 400
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+
+{"customerId":2,"vehicleId":1,"appointmentDate":"2026-12-15","items":[{"description":"Oil filter","partId":101,"quantity":1}]}
+
+### Inventory unavailable — 503 (stop inventory service before running)
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+
+{"customerId":1,"vehicleId":1,"appointmentDate":"2026-12-15","items":[{"description":"Oil filter","partId":101,"quantity":1}]}
